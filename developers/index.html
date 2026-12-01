@@ -684,7 +684,7 @@
       <ol class="steps">
         <li>
           <h3>Get your API key</h3>
-          <p>Keys are issued with your agreement, set up for your measurement set, your outputs and your region. Keep server keys in your back end's secret store, never in an app or web page.</p>
+          <p>Keys are issued with your agreement, set up for your measurement set, your outputs and your region. Keep server keys in your back end's secret store, never in an app or web page. No key yet? Build against the <a href="#sandbox" class="ok">sandbox</a> now.</p>
         </li>
         <li>
           <h3>Turn each photo into base64</h3>
@@ -713,6 +713,7 @@
 <pre id="code-py" role="tabpanel" aria-labelledby="tab-py"><span class="k">import</span> base64, os, requests
 
 API = <span class="s">"https://api.snapmeasureai.com/v1/measurements"</span>
+<span class="c"># No key yet? SNAPMEASURE_API_KEY=smk_test_sandbox (the sandbox)</span>
 KEY = os.environ[<span class="s">"SNAPMEASURE_API_KEY"</span>]   <span class="c"># smk_live_…, kept on your server</span>
 
 <span class="k">def</span> b64(path):
@@ -734,6 +735,7 @@ print(result[<span class="s">"measurements"</span>][<span class="s">"waist circu
 <pre id="code-js" role="tabpanel" aria-labelledby="tab-js" hidden><span class="k">import</span> { readFile } <span class="k">from</span> <span class="s">"node:fs/promises"</span>;
 
 <span class="k">const</span> API = <span class="s">"https://api.snapmeasureai.com/v1/measurements"</span>;
+<span class="c">// No key yet? SNAPMEASURE_API_KEY=smk_test_sandbox (the sandbox)</span>
 <span class="k">const</span> KEY = process.env.SNAPMEASURE_API_KEY;   <span class="c">// smk_live_…, kept on your server</span>
 <span class="k">const</span> b64 = <span class="k">async</span> (path) =&gt; (<span class="k">await</span> readFile(path)).toString(<span class="s">"base64"</span>);
 
@@ -755,7 +757,8 @@ print(result[<span class="s">"measurements"</span>][<span class="s">"waist circu
 }
 
 console.log(result.measurements[<span class="s">"waist circumf"</span>]);   <span class="c">// 79.5 (cm)</span></pre>
-<pre id="code-curl" role="tabpanel" aria-labelledby="tab-curl" hidden><span class="c"># Base64-encode each photo onto one line, then build the JSON body</span>
+<pre id="code-curl" role="tabpanel" aria-labelledby="tab-curl" hidden><span class="c"># No key yet? export SNAPMEASURE_API_KEY=smk_test_sandbox (the sandbox)</span>
+<span class="c"># Base64-encode each photo onto one line, then build the JSON body</span>
 FRONT=$(base64 &lt; front.jpg | tr -d <span class="s">'\n'</span>)
 SIDE=$(base64 &lt; side.jpg | tr -d <span class="s">'\n'</span>)
 printf <span class="s">'{"height":"174cm","images":["%s","%s"]}'</span> <span class="s">"$FRONT"</span> <span class="s">"$SIDE"</span> &gt; scan.json
@@ -850,7 +853,7 @@ curl https://api.snapmeasureai.com/v1/measurements \
       <table>
         <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td data-l="Option"><span class="field">apiKey</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Default">–</td><td data-l="Description">Your browser key, <code>smk_pub_…</code>. Server keys are refused from web pages. A sandbox key (<code>smk_test_…</code>) returns sample results, for your automated tests.</td></tr>
+          <tr><td data-l="Option"><span class="field">apiKey</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Default">–</td><td data-l="Description">Your browser key, <code>smk_pub_…</code>. Server keys are refused from web pages. To test without a key of your own, use the public <a href="#sandbox" class="ok">sandbox key</a> through <code>proxyUrl</code>.</td></tr>
           <tr><td data-l="Option"><span class="field">proxyUrl</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Default">–</td><td data-l="Description">Instead of <code>apiKey</code>: a route on <b>your own</b> server, such as <code>/api/body-scan</code>, that adds your server key and forwards the same JSON to <code>/v1/measurements</code>. No key in the page.</td></tr>
           <tr><td data-l="Option"><span class="field">headers</span></td><td data-l="Type"><span class="type">object</span></td><td data-l="Default">–</td><td data-l="Description">Extra request headers for your proxy, such as a CSRF token.</td></tr>
           <tr><td data-l="Option"><span class="field">credentials</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Default"><code>omit</code></td><td data-l="Description"><code>same-origin</code> to send your session cookie to your proxy.</td></tr>
@@ -1010,8 +1013,25 @@ curl https://api.snapmeasureai.com/v1/measurements \
           <tr><td data-l="Key type"><span class="field">Server</span></td><td data-l="Prefix"><code>smk_live_</code></td><td data-l="Use it from">Your back end</td><td data-l="Protection">Secret. Refused when sent from a web page. Can be limited to your own IP ranges.</td></tr>
           <tr><td data-l="Key type"><span class="field">Browser</span></td><td data-l="Prefix"><code>smk_pub_</code></td><td data-l="Use it from">Your website</td><td data-l="Protection">Public by design: visible in your page's source, but it only runs scans, only from the website addresses registered for it, with per-visitor limits.</td></tr>
           <tr><td data-l="Key type"><span class="field">App</span></td><td data-l="Prefix"><code>smk_app_</code></td><td data-l="Use it from">Your mobile app</td><td data-l="Protection">Per-device limits, so one copied key can't run up volume.</td></tr>
+          <tr><td data-l="Key type"><span class="field">Sandbox</span></td><td data-l="Prefix"><code>smk_test_</code></td><td data-l="Use it from">Your back end, while you build</td><td data-l="Protection">Never measures a photo: every request is answered with the same sample person.</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="split" id="sandbox" style="margin-top:36px;">
+      <div>
+        <h3>Sandbox: build before you have a key</h3>
+        <p>The public key <code>smk_test_sandbox</code> works now, with no sign-up, on <code>https://api.snapmeasureai.com</code>. Each request is checked exactly like a real one: the height, the photos' size and file type, every option. It is then answered with the same sample person, a real scan of our demo's sample photos, with <code>"sandbox": true</code>. The height and photos you send are checked but not used: the measurements are always the sample person's (174&nbsp;cm), in the unit you ask for.</p>
+        <p>Every output works, including <code>sizes</code> with two example size charts. Add <code>"simulate": "no_person_detected"</code> or <code>"busy"</code> to test your error handling.</p>
+      </div>
+      <div>
+        <ul class="list">
+          <li><span><b>For building, not for accuracy.</b> To see how the scan measures your own people, use the <a href="https://demo.snapmeasureai.com/" class="ok">live demo</a> or ask us for an evaluation key.</span></li>
+          <li><span><b>A server key.</b> It is refused from web pages; try the capture SDK with it through <code>proxyUrl</code>.</span></li>
+          <li><span><b>Shared by every developer,</b> so its limits are low: about 30 requests a minute, and about 300 a day from one IP address. Not for load testing.</span></li>
+          <li><span><b>Standard measurements only.</b> Your measurement set comes with your own key, and then nothing else in your code changes.</span></li>
+        </ul>
+      </div>
     </div>
     <ul class="list" style="margin-top:22px;">
       <li><span><b>No key in the browser, if you prefer.</b> Your website can send scans through your own server, which adds your server key. The <a href="#sdk" class="ok">capture SDK</a> supports this with its <code>proxyUrl</code> option.</span></li>
@@ -1055,6 +1075,7 @@ curl https://api.snapmeasureai.com/v1/measurements \
           <tr><td data-l="Field"><span class="field">mesh_units</span><span class="req req--opt">Optional</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Description">OBJ units: <code>m</code> (default), <code>cm</code> or <code>mm</code>. glTF and geometry are always meters.</td></tr>
           <tr><td data-l="Field"><span class="field">viewer_style</span><span class="req req--opt">Optional</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Description"><code>studio</code> (every measurement, custom measurements) or <code>showcase</code> (the body large, with the key measurements on it).</td></tr>
           <tr><td data-l="Field"><span class="field">reference</span><span class="req req--opt">Optional</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Description">Your own identifier, up to 128 characters, returned as sent. We don't store or log it.</td></tr>
+          <tr><td data-l="Field"><span class="field">simulate</span><span class="req req--opt">Sandbox</span></td><td data-l="Type"><span class="type">string</span></td><td data-l="Description">Sandbox key only: <code>no_person_detected</code> or <code>busy</code>, to test your handling of those answers.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1258,7 +1279,7 @@ curl https://api.snapmeasureai.com/v1/measurements \
         <tbody>
           <tr><td data-l="HTTP"><span class="field">400</span></td><td data-l="Code"><code>invalid_json</code>, <code>missing_images</code>, <code>too_few_images</code>, <code>too_many_images</code>, <code>invalid_image</code>, <code>invalid_height</code>, <code>invalid_option</code>, <code>unknown_profile</code></td><td data-l="What to do">Fix the request; the message says which check failed.</td></tr>
           <tr><td data-l="HTTP"><span class="field">401</span></td><td data-l="Code"><code>missing_api_key</code>, <code>invalid_api_key</code></td><td data-l="What to do">Send a valid key in <code>X-API-Key</code>.</td></tr>
-          <tr><td data-l="HTTP"><span class="field">403</span></td><td data-l="Code"><code>key_disabled</code>, <code>origin_not_allowed</code>, <code>ip_not_allowed</code>, <code>profile_not_allowed</code>, <code>output_not_allowed</code></td><td data-l="What to do">Use the right key for where you call from, or contact us.</td></tr>
+          <tr><td data-l="HTTP"><span class="field">403</span></td><td data-l="Code"><code>key_disabled</code>, <code>origin_not_allowed</code>, <code>ip_not_allowed</code>, <code>profile_not_allowed</code>, <code>output_not_allowed</code>, <code>sandbox_unsupported</code></td><td data-l="What to do">Use the right key for where you call from, or contact us.</td></tr>
           <tr><td data-l="HTTP"><span class="field">408</span></td><td data-l="Code"><code>request_timeout</code></td><td data-l="What to do">The upload took over 60 seconds: send smaller photos.</td></tr>
           <tr><td data-l="HTTP"><span class="field">413</span></td><td data-l="Code"><code>image_too_large</code>, <code>request_too_large</code></td><td data-l="What to do">Send smaller photos.</td></tr>
           <tr><td data-l="HTTP"><span class="field">415</span></td><td data-l="Code"><code>unsupported_media_type</code></td><td data-l="What to do">Send JSON with <code>Content-Type: application/json</code>.</td></tr>

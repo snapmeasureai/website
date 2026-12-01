@@ -284,11 +284,13 @@ components:
         mesh_units: {type: string, enum: [m, cm, mm], description: "OBJ units."}
         reference: {type: string, maxLength: 128, description: "Returned as sent; not stored or logged."}
         include_viewer: {type: boolean, deprecated: true, description: 'Same as include ["viewer"].'}
+        simulate: {type: string, enum: [no_person_detected, busy], description: "Sandbox keys only: answer as a scan with no person (422) or a full queue (503) would."}
     MeasureResponse:
       type: object
       required: [request_id, model_version, unit, measurements, photos]
       properties:
         request_id: {type: string}
+        sandbox: {type: boolean, description: "Present (true) for a sandbox key: the sample person, not the photos sent."}
         reference: {type: string}
         model_version: {type: string, example: "2026.10"}
         unit: {type: string, enum: [cm, mm, in]}
