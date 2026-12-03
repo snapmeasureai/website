@@ -145,6 +145,16 @@ paths:
                   profile: {type: [string, "null"]}
                   size_charts: {type: object}
                   model_version: {type: string}
+                  body_composition:
+                    type: object
+                    description: "Only when the key may include body_composition."
+                    properties:
+                      model: {type: string}
+                      needs: {type: array, items: {type: string}}
+                      optional: {type: array, items: {type: string}}
+                      units: {type: array, items: {type: string}}
+                      reference: {type: string}
+                      definition: {type: string}
                   weight:
                     type: object
                     description: "Only when the key may include weight."
@@ -152,12 +162,6 @@ paths:
                       model: {type: string}
                       units: {type: array, items: {type: string}}
                       definition: {type: string}
-                  uncertainty:
-                    type: object
-                    description: "Only when the key may include uncertainty."
-                    properties:
-                      model: {type: string}
-                      level: {type: number, example: 0.9}
                       definition: {type: string}
         "401": {$ref: "#/components/responses/Error"}
         "403": {$ref: "#/components/responses/Error"}
@@ -274,9 +278,14 @@ components:
         include:
           type: array
           maxItems: 10
-          items: {type: string, enum: [viewer, obj, glb, geometry, faces, heights_above_floor, sizes, weight, uncertainty]}
+          items: {type: string, enum: [viewer, obj, glb, geometry, faces, heights_above_floor, sizes, weight, body_composition]}
         unit: {type: string, enum: [cm, mm, in], description: "Unit of the measurements returned."}
-        weight_unit: {type: string, enum: [kg, lb], description: "Unit of the estimated weight (include \"weight\"). Default: lb when the measurements are in inches, else kg."}
+        weight_unit: {type: string, enum: [kg, lb], description: "Unit of the estimated weight and of body composition's masses, and of a numeric weight. Default: lb when the measurements are in inches, else kg."}
+        sex: {type: string, enum: [male, female], description: "Needed for include \"body_composition\"; used for nothing else. Not stored or logged."}
+        age: {type: number, minimum: 18, description: "Years, optional, for body composition (adults only). Not stored or logged."}
+        weight:
+          description: "The weighed weight, optional, for body composition: text with its unit (\"72.5kg\", \"160lb\") or a number with weight_unit. Not stored or logged."
+          oneOf: [{type: string, example: "72.5kg"}, {type: number}]
         viewer_style: {type: string, enum: [studio, showcase]}
         pose: {$ref: "#/components/schemas/Pose"}
         hands: {type: string, enum: [relaxed, flat], description: "How the hands look in the viewers and 3D files: relaxed (default, fingers gently curled) or flat (fingers straight). Measurements are the same either way."}
@@ -310,27 +319,29 @@ components:
         missing: {type: array, items: {type: string}, description: "Profile measurements that could not be taken."}
         weight:
           type: [object, "null"]
-          description: "With include \"weight\": the body weight estimated from the height and girths, with a 90% range. An estimate, not a weighing."
+          description: "With include \"weight\": the body weight estimated from the height and girths. An estimate, not a weighing."
           properties:
             value: {type: number, example: 70.9}
             unit: {type: string, enum: [kg, lb]}
-            range: {type: array, items: {type: number}, minItems: 2, maxItems: 2, example: [63.2, 79.5]}
             model: {type: string, example: "2026.11", description: "Version of the weight model."}
-        uncertainty:
-          type: object
-          description: "With include \"uncertainty\": for each measurement, a range the true value falls inside about 9 times in 10 (level), calibrated on real measurement errors of the current model. Centered on the returned value; height has none."
+        body_composition:
+          type: [object, "null"]
+          description: "With include \"body_composition\" and sex: estimated on the DXA scale from the height, girths, sex and, if sent, age and weight. An estimate for fitness and wellness, not a medical measurement."
           properties:
-            level: {type: number, example: 0.9}
-            model: {type: string, example: "2026.11", description: "Version of the calibration."}
-            measurements:
+            body_fat_percent: {type: number, example: 20.1}
+            fat_mass: {type: number, example: 14.2}
+            fat_free_mass: {type: number, example: 56.7, description: "Everything that is not fat; fat_mass + fat_free_mass = inputs.weight."}
+            visceral_fat: {type: number, example: 0.28, description: "Fat inside the abdomen, around the organs."}
+            unit: {type: string, enum: [kg, lb], description: "Of the masses (weight_unit)."}
+            inputs:
               type: object
-              description: "Keyed by the same names as measurements, in the same unit."
-              additionalProperties:
-                type: object
-                properties:
-                  plus_minus: {type: number, example: 6.7}
-                  range: {type: array, items: {type: number}, minItems: 2, maxItems: 2, example: [72.8, 86.2]}
-              example: {"waist circumf": {"plus_minus": 6.7, "range": [72.8, 86.2]}}
+              properties:
+                sex: {type: string, enum: [male, female]}
+                age: {type: [number, "null"]}
+                weight: {type: number}
+                weight_source: {type: string, enum: [sent, estimated]}
+            reference: {type: string, example: DXA}
+            model: {type: string, example: "2026.12"}
         heights_above_floor: {type: object, additionalProperties: {type: number}}
         sizes:
           type: object
