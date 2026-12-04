@@ -13,7 +13,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://snapmeasureai.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -39,6 +39,14 @@
     <loc>https://snapmeasureai.com/motion-capture-from-video/</loc>
     <lastmod>2026-10-17</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- The consumer app: 3D body scanner for iPhone and Android -->
+  <url>
+    <loc>https://snapmeasureai.com/3d-body-scanner-app/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
@@ -73,7 +81,7 @@
   <!-- The app's support page (App Store and Google Play Support URL) -->
   <url>
     <loc>https://snapmeasureai.com/app/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
