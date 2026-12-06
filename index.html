@@ -478,7 +478,7 @@
       .nav__mobile-menu .btn--outline { width: auto; align-self: flex-start; font-size: 14px; }
       /* Footer 3-col grid */
       .footer__inner { flex-direction: column; gap: 16px; align-items: flex-start; }
-      .footer__links { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 20px; }
+      .footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
       .cta-section__actions {
         flex-direction: column;
         align-items: stretch;
@@ -559,6 +559,12 @@
       .nav__cta { gap: 8px; }
       .nav__cta .btn { padding-left: 14px; padding-right: 14px; }
     }
+    /* ---- Design pass: the hero container fills the row (the flex column was shrinking it to
+       its text and centring it), so the hero lines up with every section below at every width ---- */
+    .hero > .container { width: 100%; }
+    /* Audience tags: smaller on phones so the longest stays on one line */
+    @media (max-width: 600px) { .audience-card__tag { font-size: 12px; letter-spacing: .05em; } }
+    @media (max-width: 380px) { .audience-card__tag { border-radius: 10px; } }
   </style>
 </head>
 <body>

@@ -305,8 +305,8 @@
       33%    { opacity: 0; }
       100%   { opacity: 0; }
     }
-    @media (max-width: 1200px) and (min-width: 601px) {
-      .hero__ticker-wrap { height: 3.3em; }
+    @media (min-width: 601px) {
+      .hero__ticker-wrap { height: calc(3 * clamp(14px, 1.9vw, 20px) + 6px); } /* room for two lines */
       .hero__ticker-item { white-space: normal; line-height: 1.5; padding-top: 0.15em; }
     }
     @media (max-width: 600px) {
@@ -599,7 +599,7 @@
       .btn--scan, .btn--api { flex: 1; justify-content: center; font-size: 15px; padding: 13px 12px; }
       .nav .btn--primary { font-size: 12px; padding: 7px 11px; white-space: nowrap; margin-left: 8px; }
       .footer__inner { flex-direction: column; gap: 16px; align-items: flex-start; }
-      .footer__links { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 20px; }
+      .footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
       .cta-section__actions { flex-direction: column; align-items: stretch; }
       .cta-section__actions .btn--scan,
       .cta-section__actions .btn--api { width: 100%; justify-content: center; }
@@ -773,6 +773,14 @@
       .nav__cta { gap: 8px; }
       .nav__cta .btn { padding-left: 14px; padding-right: 14px; }
     }
+  /* ---- Design pass: hero stats sit in an even grid on tablets and phones ---- */
+  @media (max-width: 1000px) {
+    .hero__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+  }
+  @media (max-width: 759px) {
+    .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    .hero__stat-value { font-size: clamp(24px, 7.4vw, 32px); }
+  }
   </style>
 </head>
 <body>

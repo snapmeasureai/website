@@ -332,7 +332,7 @@
     }
     @media (max-width: 600px) {
       .footer__inner { flex-direction: column; gap: 16px; align-items: flex-start; }
-      .footer__links { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 20px; }
+      .footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
       .nav .btn--primary { font-size: 12px; padding: 7px 11px; white-space: nowrap; margin-left: 8px; }
     }
   </style>
@@ -358,6 +358,10 @@
       .nav__dropdown-toggle { font-size: 13.5px; }
       .nav__cta { gap: 8px; }
       .nav__cta .btn { padding-left: 14px; padding-right: 14px; }
+    }
+    /* ---- Design pass: two-column feature and plan cards on tablets ---- */
+    @media (max-width: 900px) and (min-width: 601px) {
+      .feats, .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>

@@ -379,7 +379,7 @@
       .tabs { margin-left: 0; order: 3; width: 100%; }
       pre { font-size: 12px; padding: 16px; }
       .footer__inner { flex-direction: column; gap: 16px; align-items: flex-start; }
-      .footer__links { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 20px; }
+      .footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
       .nav .btn--primary { font-size: 12px; padding: 7px 11px; white-space: nowrap; margin-left: 8px; }
     }
 
@@ -929,7 +929,7 @@ curl https://api.snapmeasureai.com/v1/measurements \
       </table>
     </div>
     <details class="ref-more">
-      <summary>Every <code>text</code> key, to reword or translate</summary>
+      <summary><span>Every <code>text</code> key, to reword or translate</span></summary>
       <div class="table-wrap stack">
         <table>
           <thead><tr><th>Screen</th><th>Keys</th></tr></thead>

@@ -478,6 +478,14 @@
       .nav__cta { gap: 8px; }
       .nav__cta .btn { padding-left: 14px; padding-right: 14px; }
     }
+  /* ---- Design pass: hero stats sit in an even grid on tablets and phones ---- */
+  @media (max-width: 1000px) {
+    .hero__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+  }
+  @media (max-width: 759px) {
+    .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    .hero__stat-value { font-size: clamp(24px, 7.4vw, 32px); }
+  }
   </style>
 </head>
 <body>
