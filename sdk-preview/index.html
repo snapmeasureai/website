@@ -50,7 +50,7 @@
     <p>This page stands in for your own website. The button opens the SnapMeasureAI capture flow exactly as it would run on your site. When the scan finishes, the flow closes and the result comes back to this page's code, shown below. Open it on your phone for the full experience.</p>
   </div>
 
-  <div class="alert" id="nokey" hidden>This preview needs the personal link we sent you. Please open that link, or contact us for a new one.</div>
+  <div class="alert" id="nokey" hidden>This preview is not available right now. Please contact us at info@snapmeasureai.com.</div>
 
   <section class="card" aria-labelledby="opts">
     <h2 id="opts">Options</h2>
@@ -90,16 +90,10 @@
         crossorigin="anonymous"></script>
 <script>
 (function () {
-  // The browser key comes from the link we send (#key=smk_pub_...). The part after # never
-  // leaves the browser, and the key works only from this website, with per-visitor limits.
-  var params = new URLSearchParams(location.hash.slice(1));
-  var key = params.get('key') || sessionStorage.getItem('smk_preview_key') || '';
-  if (/^smk_pub_/.test(key)) {
-    sessionStorage.setItem('smk_preview_key', key);
-    history.replaceState(null, '', location.pathname);   // keep the key out of the address bar
-  } else {
-    key = '';
-  }
+  // This page's own browser key (id sdk-preview). Browser keys are visible in a page by
+  // design: it works only from snapmeasureai.com, with per-visitor limits and a monthly cap.
+  var key = 'smk_pub_C6eBhCEvn3Bd95jeDmXDcPFoQnKD3eeATOdFnhtlIc4';
+  if (!/^smk_pub_/.test(key) || /REPLACE/.test(key)) key = '';
   var $ = function (id) { return document.getElementById(id); };
   var go = $('go');
   if (!key) { $('nokey').hidden = false; go.disabled = true; }
