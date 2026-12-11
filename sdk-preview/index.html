@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Capture SDK preview | SnapMeasureAI</title>
+<link rel="shortcut icon" href="/assets/images/favicon.ico" type="image/x-icon">
+<style>
+  :root { --teal:#0ABFA3; --ink:#0F172A; --muted:#5B6474; --line:#E2E8F0; --soft:#F2F5F8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:560px; margin:0 auto; padding:28px 18px 48px; display:grid; gap:18px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; color:var(--ink); text-decoration:none; }
+  .brand img { height:28px; width:auto; }
+  h1 { font-size:26px; line-height:1.2; margin:4px 0 0; }
+  p { margin:0; color:var(--muted); }
+  .card { border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:14px; }
+  .card h2 { font-size:15px; margin:0; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .row label { font-weight:600; }
+  .row small { display:block; font-weight:400; color:var(--muted); font-size:13px; }
+  select, input[type=color] { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  input[type=color] { width:52px; height:38px; padding:2px; }
+  .switch { width:48px; height:28px; flex:none; accent-color:var(--teal); }
+  button { font:inherit; font-weight:700; border:0; border-radius:999px; padding:14px 20px; cursor:pointer; }
+  .go { background:var(--teal); color:#04211C; width:100%; font-size:17px; }
+  .go:disabled { opacity:.45; cursor:not-allowed; }
+  .alert { background:#FFF7E6; border:1px solid #FFD58A; border-radius:12px; padding:12px 14px; color:#5A3B00; font-size:14px; }
+  .result { display:none; }
+  .result.show { display:grid; }
+  .weight { font-size:34px; font-weight:800; color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td { padding:7px 0; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  details { font-size:14px; }
+  summary { cursor:pointer; font-weight:600; color:var(--muted); }
+  pre { background:var(--soft); border-radius:10px; padding:12px; overflow:auto; font-size:12px; max-height:320px; margin:10px 0 0; }
+  .events { font:12px/1.6 ui-monospace, Menlo, Consolas, monospace; color:var(--muted); background:var(--soft); border-radius:10px; padding:10px 12px; max-height:180px; overflow:auto; white-space:pre-wrap; }
+  .foot { font-size:13px; color:var(--muted); }
+  .foot a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="https://snapmeasureai.com/"><img src="/assets/images/logo.png" alt="" onerror="this.remove()">SnapMeasureAI</a>
+  <div>
+    <h1>Capture SDK preview</h1>
+    <p>This page stands in for your own website. The button opens the SnapMeasureAI capture flow exactly as it would run on your site. When the scan finishes, the flow closes and the result comes back to this page's code, shown below. Open it on your phone for the full experience.</p>
+  </div>
+
+  <div class="alert" id="nokey" hidden>This preview needs the personal link we sent you. Please open that link, or contact us for a new one.</div>
+
+  <section class="card" aria-labelledby="opts">
+    <h2 id="opts">Options</h2>
+    <div class="row"><label for="mode">Who takes the photos<small>Self: phone propped up, countdown. Staff: a second person holds the phone or tablet.</small></label>
+      <select id="mode"><option value="self">Self</option><option value="staff">Staff</option></select></div>
+    <div class="row"><label for="voice">Voice prompts<small>Spoken instructions, in addition to the beeps.</small></label>
+      <input type="checkbox" class="switch" id="voice"></div>
+    <div class="row"><label for="review">Check photos before sending<small>Off: the scan is sent right after the side photo.</small></label>
+      <input type="checkbox" class="switch" id="review" checked></div>
+    <div class="row"><label for="summary">Show a summary before closing<small>Off: the flow closes and your page shows the result.</small></label>
+      <input type="checkbox" class="switch" id="summary"></div>
+    <div class="row"><label for="units">Units</label>
+      <select id="units"><option value="in">inches, pounds</option><option value="cm">cm, kg</option></select></div>
+    <div class="row"><label for="accent">Brand color<small>Buttons and highlights. Fonts, corners, logo and every word can be changed too.</small></label>
+      <input type="color" id="accent" value="#0ABFA3"></div>
+  </section>
+
+  <button class="go" id="go" type="button">Start body scan</button>
+
+  <section class="card result" id="result" aria-live="polite">
+    <h2>Returned to your page</h2>
+    <div><p>Estimated weight</p><div class="weight" id="weight">-</div></div>
+    <table id="table"></table>
+    <details><summary>Full API response (JSON)</summary><pre id="json"></pre></details>
+  </section>
+
+  <section class="card">
+    <h2>Events your page receives</h2>
+    <div class="events" id="events">None yet.</div>
+  </section>
+
+  <p class="foot">Developer documentation: <a href="https://snapmeasureai.com/developers/#sdk">Capture SDK</a> and <a href="https://snapmeasureai.com/developers/">API reference</a>. Photos are processed in memory and never saved on our servers.</p>
+</main>
+
+<script src="https://api.snapmeasureai.com/sdk/capture-1.0.1.js"
+        integrity="sha384-qvK1tVu4gUmdDBBKLdLQmmyj9VLNmpHhpBi3ViS9rBlImoa2fFnnfb8OJcQzFlUq"
+        crossorigin="anonymous"></script>
+<script>
+(function () {
+  // The browser key comes from the link we send (#key=smk_pub_...). The part after # never
+  // leaves the browser, and the key works only from this website, with per-visitor limits.
+  var params = new URLSearchParams(location.hash.slice(1));
+  var key = params.get('key') || sessionStorage.getItem('smk_preview_key') || '';
+  if (/^smk_pub_/.test(key)) {
+    sessionStorage.setItem('smk_preview_key', key);
+    history.replaceState(null, '', location.pathname);   // keep the key out of the address bar
+  } else {
+    key = '';
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  var go = $('go');
+  if (!key) { $('nokey').hidden = false; go.disabled = true; }
+
+  var LABELS = [
+    ['height', 'Height'], ['chest circumf', 'Chest'], ['waist circumf', 'Waist'], ['hip circumf', 'Hips'],
+    ['neck circumf', 'Neck'], ['shoulder breadth', 'Shoulder width'], ['inside leg height', 'Inseam'],
+    ['thigh left circumf', 'Thigh'], ['arm right length', 'Arm length']
+  ];
+  var log = [];
+  function event(name, detail) {
+    var d = detail && Object.keys(detail).length ? ' ' + JSON.stringify(detail) : '';
+    log.push(new Date().toLocaleTimeString() + '  ' + name + d);
+    $('events').textContent = log.slice(-60).join('\n');
+    $('events').scrollTop = 1e9;
+  }
+  function fmt(v) { return Math.round(v * 10) / 10; }
+
+  go.addEventListener('click', async function () {
+    var staff = $('mode').value === 'staff';
+    var inches = $('units').value === 'in';
+    var accent = $('accent').value;
+    log = []; $('events').textContent = '';
+    try {
+      var scan = await SnapMeasure.capture({
+        apiKey: key,
+        include: ['weight'],
+        unit: inches ? 'in' : 'cm',
+        weightUnit: inches ? 'lb' : 'kg',
+        heightUnit: inches ? 'in' : 'cm',
+        assisted: staff,
+        camera: staff ? 'environment' : 'user',
+        voice: $('voice').checked,
+        review: $('review').checked,
+        showResult: $('summary').checked,
+        theme: { accent: accent },
+        onEvent: event
+      });
+      var m = scan.measurements || {};
+      var u = scan.unit || (inches ? 'in' : 'cm');
+      $('weight').textContent = scan.weight ? fmt(scan.weight.value) + ' ' + scan.weight.unit : '-';
+      var rows = LABELS.filter(function (p) { return typeof m[p[0]] === 'number'; });
+      if (!rows.length) rows = Object.keys(m).slice(0, 10).map(function (k) { return [k, k]; });
+      $('table').replaceChildren.apply($('table'), rows.map(function (p) {
+        var tr = document.createElement('tr');
+        var a = document.createElement('td'); a.textContent = p[1];
+        var b = document.createElement('td'); b.textContent = fmt(m[p[0]]) + ' ' + u;
+        tr.append(a, b); return tr;
+      }));
+      $('json').textContent = JSON.stringify(scan, null, 2);
+      $('result').classList.add('show');
+      $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      if (err && err.code !== 'cancelled') event('not completed', { code: err.code });
+    }
+  });
+})();
+</script>
+</body>
+</html>
