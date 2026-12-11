@@ -59,7 +59,7 @@
     <div class="row"><label for="mode">Who takes the photos<small>Self: phone propped up, countdown. Staff: a second person holds the phone or tablet.</small></label>
       <select id="mode"><option value="self">Self</option><option value="staff">Staff</option></select></div>
     <div class="row"><label for="voice">Voice prompts<small>Default plays even on silent.</small></label>
-      <select id="voice"><option value="off">None</option><option value="recorded" selected>Default</option><option value="device">Phone's voice</option></select></div>
+      <select id="voice"><option value="off" selected>None</option><option value="recorded">Default</option><option value="device">Phone's voice</option></select></div>
     <div class="row"><label for="review">Check photos before sending<small>Off: the scan is sent right after the side photo.</small></label>
       <input type="checkbox" class="switch" id="review" checked></div>
     <div class="row"><label for="summary">Show a summary before closing<small>Off: the flow closes and your page shows the result.</small></label>
@@ -87,8 +87,8 @@
   <p class="foot">Developer documentation: <a href="https://snapmeasureai.com/developers/#sdk">Capture SDK</a> and <a href="https://snapmeasureai.com/developers/">API reference</a>. Photos are processed in memory and never saved on our servers.</p>
 </main>
 
-<script src="https://api.snapmeasureai.com/sdk/capture-1.0.4.js"
-        integrity="sha384-YWBqjp2+lUWEoRnn2XMnvFmfLsvJKupS5SH56NwXGEyOIMMXTeeQZUwVAUGoPu4A"
+<script src="https://api.snapmeasureai.com/sdk/capture-1.0.5.js"
+        integrity="sha384-AqKL/oqQ204Q8jRt0LZrJRr7RjbLv8rnz/YA0Xl/IBe8ZeMZxGEOUiGqgPZ6L8BD"
         crossorigin="anonymous"></script>
 <script>
 (function () {
