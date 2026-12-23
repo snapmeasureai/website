@@ -62,6 +62,8 @@
       <select id="voice"><option value="off" selected>None</option><option value="recorded">Default</option><option value="device">Phone's voice</option></select></div>
     <div class="row"><label for="review">Check photos before sending<small>Off: the scan is sent right after the side photo.</small></label>
       <input type="checkbox" class="switch" id="review" checked></div>
+    <div class="row"><label for="preview">Photo preview<small>On screen only: the original photos are sent and measured.</small></label>
+      <select id="preview"><option value="clear" selected>Clear</option><option value="blur">Blurred</option><option value="blur-pose">Blurred with pose</option></select></div>
     <div class="row"><label for="summary">Show a summary before closing<small>Off: the flow closes and your page shows the result.</small></label>
       <input type="checkbox" class="switch" id="summary"></div>
     <div class="row"><label for="units">Units</label>
@@ -87,8 +89,8 @@
   <p class="foot">Developer documentation: <a href="https://snapmeasureai.com/developers/#sdk">Capture SDK</a> and <a href="https://snapmeasureai.com/developers/">API reference</a>. Photos are processed in memory and never saved on our servers.</p>
 </main>
 
-<script src="https://api.snapmeasureai.com/sdk/capture-1.0.7.js"
-        integrity="sha384-4KL6byP7VRnTd0x8DgYIjlwMFoO7TMNyi0VYr9kICQfEhMrivXh6yOY0kJQEaU38"
+<script src="https://api.snapmeasureai.com/sdk/capture-1.2.0.js"
+        integrity="sha384-BTRZWHvOmZI5BmqZ20S7EdOeY7Hk1LVThF3bExtiPzVVb2OlToItiQDVyo/jtdpY"
         crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -130,6 +132,7 @@
         camera: staff ? 'environment' : 'user',
         voice: $('voice').value === 'off' ? false : ($('voice').value === 'device' ? 'device' : true),
         review: $('review').checked,
+        photoPreview: $('preview').value,
         showResult: $('summary').checked,
         theme: { accent: accent },
         onEvent: event
