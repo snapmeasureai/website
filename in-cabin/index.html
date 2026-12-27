@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>In-cabin data, generated with every label | SnapMeasureAI</title>
+<meta name="description" content="Generated drivers and passengers with depth, normals, joints, body measurements and 3D bodies.">
+<meta property="og:title" content="In-cabin data, generated with every label">
+<meta property="og:description" content="Generated drivers and passengers with depth, normals, joints, body measurements and 3D bodies.">
+<meta property="og:image" content="https://snapmeasureai.com/in-cabin/media/poster.jpg">
+<link rel="shortcut icon" href="/assets/images/favicon.ico" type="image/x-icon">
+<style>
+:root{--bg:#080C10;--bg2:#0E1419;--bg3:#141C24;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--teal:#0ABFA3;--text:#F0F4F8;--t2:#AABDCF;--t3:#8BA5B8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{padding:22px 0}header img{height:34px;width:auto;display:block}
+h1{font-size:clamp(34px,5.2vw,64px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance;max-width:16ch}
+h1 em,h2 em{font-style:normal;color:var(--teal)}
+h2{font-size:clamp(26px,3.2vw,40px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.lead{color:var(--t2);font-size:clamp(16px,1.5vw,19px);max-width:62ch;margin-top:16px}
+section{padding:clamp(44px,6vw,84px) 0 0}
+.hero{padding:clamp(20px,4vw,52px) 0 0}
+video,.stage{width:100%;display:block;border-radius:16px;background:#05080b;border:1px solid var(--line)}
+.hero video{margin-top:34px;aspect-ratio:16/9}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;margin-top:28px}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#05080b;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--teal);box-shadow:0 0 22px rgba(10,191,163,.7);pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23050E0C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.tag{position:absolute;bottom:14px;padding:6px 12px;border-radius:8px;background:rgba(8,12,16,.82);font-size:14px;font-weight:600}.tag.l{left:14px}.tag.r{right:14px}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layers button{text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:11px 14px;color:var(--t2);font-weight:600}
+.layers button:hover{background:var(--bg2);color:var(--text)}
+.layers button[aria-pressed=true]{background:var(--bg3);border-color:rgba(10,191,163,.55);color:var(--text)}
+.layers small{display:block;font-weight:400;font-size:13px;color:var(--t3);line-height:1.4}
+.thumbs{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:16px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;aspect-ratio:4/3;opacity:.66}
+.thumbs button:hover{opacity:1}.thumbs button[aria-pressed=true]{border-color:var(--teal);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.view{position:relative;margin-top:28px}.stage{aspect-ratio:16/9;cursor:grab;touch-action:pan-y}.stage:active{cursor:grabbing}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;display:flex;align-items:center;gap:16px;font-size:15px;font-weight:600}
+.ctl input{flex:1;max-width:420px;accent-color:var(--teal);height:28px}
+.ctl span{text-shadow:0 1px 6px #000}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.nums table{width:100%;border-collapse:collapse;background:var(--bg2);border:1px solid var(--line);border-radius:14px;border-spacing:0;overflow:hidden;font-variant-numeric:tabular-nums}
+.nums caption{text-align:left;font-weight:600;padding:0 2px 8px}
+.nums td{padding:9px 16px;border-top:1px solid var(--line);color:var(--t2)}.nums tr:first-child td{border-top:0}.nums td:last-child{text-align:right;white-space:nowrap;color:var(--text);font-weight:600}
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:28px}
+.fit div{border-top:2px solid var(--teal);padding:18px 0}.fit h3{font-size:20px;margin-bottom:6px}.fit p{color:var(--t2)}
+.cta{margin:clamp(44px,6vw,84px) 0 0;padding:clamp(28px,4vw,52px);border:1px solid var(--line);border-radius:20px;background:var(--bg2);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--teal);color:#050E0C;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none;white-space:nowrap}.btn:hover{background:#19d6b8}
+footer{color:var(--t3);font-size:14px;padding:36px 0 48px;max-width:88ch}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}.layers{flex-direction:row;flex-wrap:wrap;gap:8px}.layers button{white-space:nowrap;padding:9px 14px;border-color:var(--line)}.layers small{display:none}.thumbs{grid-template-columns:repeat(5,1fr)}.fit{grid-template-columns:minmax(0,1fr);gap:8px}.stage{aspect-ratio:4/3}.nums{gap:10px}.nums td{padding:8px 10px;font-size:14px}.ctl{padding:14px 16px;gap:10px;font-size:14px}}
+@media(max-width:560px){.stage{aspect-ratio:1/1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="https://snapmeasureai.com/"><img src="media/logo.png" alt="SnapMeasureAI" width="183" height="34"></a></header>
+<main>
+<section class="hero">
+<h1>In-cabin data, generated with <em>every label.</em></h1>
+<p class="lead">The driver, the passenger and the cabin don’t exist. Each image starts as a full 3D scene, so depth, joints, 3D bodies and body measurements come with it.</p>
+<video src="media/in-cabin-demo.mp4" poster="media/poster.jpg" controls autoplay muted playsinline preload="metadata" aria-label="One-minute demo of the generated in-cabin images and labels"></video>
+</section>
+
+<section id="labels">
+<h2>Pick a moment. Pull back the photo.</h2>
+<div class="ex">
+<div>
+<div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Compare photo and label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img id="im0" alt=""><img id="im1" class="top" alt=""><div class="bar"></div><span class="tag l">Photo</span><span class="tag r" id="lname"></span></div>
+<div class="thumbs" id="thumbs"></div>
+</div>
+<div class="layers" id="layers" role="group" aria-label="Label"></div>
+</div>
+</section>
+
+<section id="scene">
+<h2>Then walk around the scene behind it.</h2>
+<p class="lead">Every photo starts as a complete 3D scene. Drag to turn it all the way around. Move the slider to see the measured bodies under the clothing.</p>
+<div class="view"><canvas class="stage" id="gl" aria-label="Interactive 3D view of the cabin, driver and passenger"></canvas>
+<div class="ctl"><span>Clothed</span><input id="cut" type="range" min="0" max="100" value="0" aria-label="From the clothed scene to the bodies underneath"><span>Bodies</span></div></div>
+<div class="nums" id="nums"></div>
+</section>
+
+<section>
+<h2>Built around your cabin.</h2>
+<div class="fit">
+<div><h3>Your camera</h3><p>Any mounting point, lens and resolution: mirror, dashboard, pillar or roof, for the front seats or the rear.</p></div>
+<div><h3>Your sensor</h3><p>Color, active infrared and time-of-flight depth, with noise and light falloff matched to the hardware you use.</p></div>
+<div><h3>Your scenarios</h3><p>Gesture and touch control, seat and mirror setup, gaming, resting, conversation, for every body size and skin tone.</p></div>
+</div>
+</section>
+
+<div class="cta"><h2>Tell us which cabin comes first.</h2><a class="btn" href="https://snapmeasureai.com/contact/">Talk to us</a></div>
+</main>
+<footer>Proof of concept by SnapMeasureAI, LLC. Labels are exact for the 3D scene, and each photo is generated to follow it. Infrared and time-of-flight images are simulated.</footer>
+</div>
+<script>
+const D={"scenes": [{"id": "s01", "title": "Everyday drive"}, {"id": "s02", "title": "Gesture control"}, {"id": "s03", "title": "Passenger gaming"}, {"id": "s04", "title": "Seat fitted to each body"}, {"id": "s05", "title": "Rest mode"}, {"id": "s06", "title": "Conversation"}, {"id": "s07", "title": "Touch interaction"}, {"id": "s08", "title": "Passenger entertainment"}, {"id": "s09", "title": "Morning coffee"}, {"id": "s10", "title": "Shared touchscreen"}], "layers": [["rgb", "Photo", ""], ["ir", "Active infrared", "Simulated 940 nm view"], ["tof", "Time-of-flight depth", "Simulated, with sensor noise"], ["depth", "Exact depth", "Distance at every pixel"], ["normals", "Surface normals", "Direction of every surface"], ["semantic", "Segmentation", "People, belts, wheel, seats"], ["parts", "Body parts", "25 regions per person"], ["joints", "Body joints", "66 per person, seen or hidden"]], "model": {"scale": 2, "scene": {"nv": 175966, "ni": 1048425}, "body": {"nv": 69263, "ni": 414831}}, "people": [{"name": "Driver", "rows": [["Height", "176.0 cm"], ["Chest", "103.7 cm"], ["Waist", "94.3 cm"], ["Hips", "95.8 cm"], ["Shoulders", "46.4 cm"], ["Weight", "79.0 kg"]]}, {"name": "Passenger", "rows": [["Height", "165.1 cm"], ["Chest", "93.4 cm"], ["Waist", "86.9 cm"], ["Hips", "96.5 cm"], ["Shoulders", "39.9 cm"], ["Weight", "65.9 kg"]]}]};
+const $=s=>document.querySelector(s),cmp=$('#cmp');let sc=0,ly=1,x=50,drag=0;
+const src=(s,l)=>`media/${D.scenes[s].id}/${D.layers[l][0]}.webp`;
+function show(){const s=D.scenes[sc];$('#im0').src=src(sc,0);$('#im1').src=src(sc,ly);$('#im0').alt=`Generated photo: ${s.title}`;$('#im1').alt=`${D.layers[ly][1]}: ${s.title}`;$('#lname').textContent=D.layers[ly][1];
+ document.querySelectorAll('#thumbs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==sc));document.querySelectorAll('#layers button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1==ly))}
+function setx(v){x=Math.max(0,Math.min(100,v));cmp.style.setProperty('--x',x+'%');cmp.setAttribute('aria-valuenow',Math.round(x))}
+D.scenes.forEach((s,i)=>{const b=document.createElement('button');b.title=s.title;b.setAttribute('aria-label',s.title);b.innerHTML=`<img src="media/${s.id}/thumb.webp" alt="" loading="lazy">`;b.onclick=()=>{sc=i;show()};$('#thumbs').append(b)});
+D.layers.slice(1).forEach((l,i)=>{const b=document.createElement('button');b.innerHTML=`${l[1]}<small>${l[2]}</small>`;b.onclick=()=>{ly=i+1;show()};$('#layers').append(b)});
+const mv=e=>{const r=cmp.getBoundingClientRect();setx((e.clientX-r.left)/r.width*100)};
+cmp.onpointerdown=e=>{drag=1;cmp.setPointerCapture(e.pointerId);mv(e)};cmp.onpointermove=e=>{if(drag)mv(e)};cmp.onpointerup=cmp.onpointercancel=()=>drag=0;
+cmp.onkeydown=e=>{const k={ArrowLeft:-4,ArrowRight:4}[e.key];if(k){setx(x+k);e.preventDefault()}};
+setx(50);show();
+$('#nums').innerHTML=D.people.map(p=>`<table><caption>${p.name}</caption><tbody>${p.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`).join('');
+
+/* 3D view */
+(async()=>{
+const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});if(!gl){$('#scene').hidden=true;return}
+const M=D.model,[sb,bb]=await Promise.all(['scene.bin','body.bin'].map(f=>fetch('media/'+f).then(r=>r.arrayBuffer())));
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p};
+const pm=prog('layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;uniform mat4 m;out vec3 N,C,W;void main(){W=p*'+M.scale+'.;N=n;C=c;gl_Position=m*vec4(W,1);}','in vec3 N,C,W;uniform vec3 e;uniform float cut,body;out vec4 o;void main(){if(body>.5?W.y<cut-.012:W.y>cut)discard;vec3 v=normalize(e-W),n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 k=normalize(vec3(.5,1.,.75)),f=normalize(vec3(-.8,.25,.5));float a=.30+.62*max(dot(n,k),0.)+.22*max(dot(n,f),0.)+.10*n.y;float r=pow(1.-max(dot(n,v),0.),3.);vec3 q=C*a+vec3(.18,.32,.36)*r*.5;q+=vec3(.04,.75,.64)*exp(-pow((W.y-cut)/.011,2.));o=vec4(q,1);}');
+const vao=(f)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);f();gl.bindVertexArray(null);return a};
+const buf=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW)};
+const mesh=(d,g)=>vao(()=>{buf(gl.ARRAY_BUFFER,new Uint8Array(d,0,g.nv*16));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,true,16,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.BYTE,true,16,8);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.UNSIGNED_BYTE,true,16,12);buf(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(d,g.nv*16))}),va=mesh(sb,M.scene),vb=mesh(bb,M.body);
+let az=.10,el=.50,az1=az,el1=el,dist=1,cut=1.45,cut1=1.45,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,seen=0,t0=0;
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),nrm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function draw(t){requestAnimationFrame(draw);if(!seen)return;const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio,2)),h=Math.round(cv.clientHeight*Math.min(devicePixelRatio,2));if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+ if(auto&&!drag3)az1+=Math.min(50,t-t0)*.00022;t0=t;az+=(az1-az)*.12;el+=(el1-el)*.12;cut+=(cut1-cut)*.18;
+ const c=[0,.64,-.10],fy=1/Math.tan(.40),asp=w/h,R=1.98*Math.max(1,1.25/asp);const e=[c[0]+R*Math.sin(az)*Math.cos(el),c[1]+R*Math.sin(el),c[2]+R*Math.cos(az)*Math.cos(el)];
+ const z=nrm(sub(e,c)),x=nrm(crs([0,1,0],z)),y=crs(z,x),n=.1,f=12;
+ const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1],P=[fy/asp,0,0,0,0,fy,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0],m=new Float32Array(16);
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+j]*V[i*4+k];m[i*4+j]=s}
+ gl.viewport(0,0,w,h);gl.clearColor(.043,.066,.086,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const u=(p,s)=>gl.getUniformLocation(p,s);
+ gl.useProgram(pm);gl.uniformMatrix4fv(u(pm,'m'),false,m);gl.uniform3fv(u(pm,'e'),e);gl.uniform1f(u(pm,'cut'),cut);gl.enable(gl.POLYGON_OFFSET_FILL);
+ if(cut<1.40){gl.uniform1f(u(pm,'body'),1);gl.polygonOffset(2,2);gl.bindVertexArray(vb);gl.drawElements(gl.TRIANGLES,M.body.ni,gl.UNSIGNED_INT,0)}
+ if(cut>-.04){gl.uniform1f(u(pm,'body'),0);gl.polygonOffset(0,0);gl.bindVertexArray(va);gl.drawElements(gl.TRIANGLES,M.scene.ni,gl.UNSIGNED_INT,0)}}
+let drag3=0,px=0,py=0;cv.onpointerdown=e=>{drag3=1;auto=false;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag3)return;az1-=(e.clientX-px)*.006;if(e.pointerType=='mouse')el1=Math.max(.05,Math.min(1.35,el1+(e.clientY-py)*.005));px=e.clientX;py=e.clientY};cv.onpointerup=cv.onpointercancel=()=>drag3=0;
+$('#cut').oninput=e=>{cut1=e.target.value<1?1.45:1.24-1.3*e.target.value/100};
+new IntersectionObserver(a=>seen=a[0].isIntersecting).observe(cv);requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
