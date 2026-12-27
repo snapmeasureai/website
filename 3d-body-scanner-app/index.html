@@ -66,6 +66,8 @@
     "Waist, hips, chest and every measurement tracked over time",
     "Before and after in 3D",
     "Weight log, goals and rescan reminders",
+    "Reads DEXA scan reports and shows body fat by region in 3D",
+    "Medication dose log",
     "No account; scans stay on your phone"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download with one free scan every month; optional Pro subscription" },
@@ -84,7 +86,9 @@
     { "@type": "Question", "name": "Does it work on iPhone and Android?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. SnapMeasureAI is on the App Store for iPhone and on Google Play for Android phones. It uses the regular camera, so it doesn't need a LiDAR or Face ID sensor." } },
     { "@type": "Question", "name": "How do I track inches lost during weight loss or on a GLP-1?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Scan once to set your starting point, then rescan every few weeks in the same clothes, spot and time of day. The app shows how much your waist, hips, chest and other measurements changed since your last scan and since you started, so you see progress the scale misses. You can also log your weight and, with Pro, your medication dose changes." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Scan once to set your starting point, then rescan every few weeks in the same clothes, spot and time of day. The app shows how much your waist, hips, chest and other measurements changed since your last scan and since you started, so you see progress the scale misses. You can also log your weight and your medication dose changes." } },
+    { "@type": "Question", "name": "Can the app read my DEXA scan results?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the PDF, pick a screenshot or scan the paper report, and the app reads the numbers on your phone for you to check. You see your body fat by part in 3D and how much fat and lean changed since your last DEXA. It’s free, and the report is never uploaded." } },
     { "@type": "Question", "name": "What happens to my photos?",
       "acceptedAnswer": { "@type": "Answer", "text": "Your photos are sent encrypted and processed in memory to make your scan, never saved on our servers. Your 3D body and measurements are saved on your phone. There is no account to create." } },
     { "@type": "Question", "name": "Are the measurements medical measurements?",
@@ -254,6 +258,7 @@
     .steps p, .feat p { font-size: 15.5px; color: var(--text-2); line-height: 1.6; }
 
     .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+    .feats .feat:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
     .feat { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 24px; }
     .feat .ic { width: 40px; height: 40px; border-radius: 11px; background: var(--teal-dim); color: var(--teal); display: grid; place-items: center; margin-bottom: 16px; }
     .feat .ic svg { width: 21px; height: 21px; }
@@ -408,6 +413,7 @@
           <span class="dropdown-label">For individuals</span>
           <a href="https://snapmeasureai.com/3d-body-scanner-app/" style="color:var(--teal);" aria-current="page">3D body scanner app ←</a>
           <a href="https://snapmeasureai.com/glp-1-tracker-app/">GLP-1 tracker app</a>
+          <a href="https://snapmeasureai.com/dexa-scan-results/">Read DEXA results</a>
         </div>
       </li>
       <li><a href="https://snapmeasureai.com/developers/">Developers</a></li>
@@ -437,6 +443,7 @@
   <a href="https://snapmeasureai.com/synthetic-data-with-labels/" style="padding-left:12px;" onclick="toggleMenu()">Synthetic data</a>
   <a href="https://snapmeasureai.com/3d-body-scanner-app/" style="padding-left:12px;color:var(--teal);" onclick="toggleMenu()">Body scanner app (this page)</a>
   <a href="https://snapmeasureai.com/glp-1-tracker-app/" style="padding-left:12px;" onclick="toggleMenu()">Inchly GLP-1 tracker app</a>
+  <a href="https://snapmeasureai.com/dexa-scan-results/" style="padding-left:12px;" onclick="toggleMenu()">Read DEXA results</a>
   <a href="https://demo.snapmeasureai.com/" class="btn btn--primary" style="text-align:center;margin-top:8px;color:#050E0C !important;">Live demo →</a>
 </div>
 
@@ -492,12 +499,14 @@
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div><h3>18 body measurements</h3><p>11 girths, including waist, hips, chest, neck, upper arm and thigh, plus 7 lengths like inseam and shoulder width.</p></article>
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Track inches lost</h3><p>See how your waist, hips and chest change from scan to scan, with trend charts and the change since you started.</p></article>
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg></div><h3>Before and after in 3D <span class="pro">PRO</span></h3><p>Put two scans side by side, or see the change on your body as a color map: blue where you got smaller, orange where you grew.</p></article>
-      <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Weight, goals and reminders</h3><p>Log your weight, set a waist or weight goal and get a reminder when it&rsquo;s time to rescan. Log medication dose changes with Pro.</p></article>
+      <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Weight, goals and reminders</h3><p>Log your weight, set a waist or weight goal and get a reminder when it&rsquo;s time to rescan. Log medication dose changes too.</p></article>
+      <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Your DEXA scan in 3D</h3><p>Had a DEXA? Add the report and see your fat by body part, and how much of what you lost was fat. New to it? <a class="inl" href="https://snapmeasureai.com/dexa-scan-results/">How to read DEXA results</a>.</p></article>
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private by design</h3><p>No account. Photos are processed in memory and never saved on our servers. Your scans stay on your phone.</p></article>
     </div>
 
     <div class="shots" role="list" aria-label="Screenshots of the SnapMeasureAI app">
       <figure role="listitem"><img loading="lazy" decoding="async" width="360" height="782" src="/assets/images/app/snapmeasureai-app-log-weight-and-doses-360.webp" srcset="/assets/images/app/snapmeasureai-app-log-weight-and-doses-360.webp 1x, /assets/images/app/snapmeasureai-app-log-weight-and-doses-640.webp 2x" alt="Weight log and medication dose log in the app"></figure>
+      <figure role="listitem"><img loading="lazy" decoding="async" width="360" height="782" src="/assets/images/app/snapmeasureai-app-dexa-results-360.webp" srcset="/assets/images/app/snapmeasureai-app-dexa-results-360.webp 1x, /assets/images/app/snapmeasureai-app-dexa-results-640.webp 2x" alt="DEXA scan results shown as body fat percent by region on a 3D body"></figure>
       <figure role="listitem"><img loading="lazy" decoding="async" width="360" height="782" src="/assets/images/app/snapmeasureai-app-before-and-after-360.webp" srcset="/assets/images/app/snapmeasureai-app-before-and-after-360.webp 1x, /assets/images/app/snapmeasureai-app-before-and-after-640.webp 2x" alt="Before and after 3D body scans side by side"></figure>
       <figure role="listitem"><img loading="lazy" decoding="async" width="360" height="782" src="/assets/images/app/snapmeasureai-app-all-18-measurements-360.webp" srcset="/assets/images/app/snapmeasureai-app-all-18-measurements-360.webp 1x, /assets/images/app/snapmeasureai-app-all-18-measurements-640.webp 2x" alt="All 18 body measurements drawn on the 3D body"></figure>
       <figure role="listitem"><img loading="lazy" decoding="async" width="360" height="782" src="/assets/images/app/snapmeasureai-app-private-by-design-360.webp" srcset="/assets/images/app/snapmeasureai-app-private-by-design-360.webp 1x, /assets/images/app/snapmeasureai-app-private-by-design-640.webp 2x" alt="Private by design: no account and scans kept on the phone"></figure>
@@ -532,7 +541,8 @@
           <li>Your 3D body and all 18 measurements</li>
           <li>The change since your last scan</li>
           <li>Your waist trend, goals and reminders</li>
-          <li>Weight log and backup</li>
+          <li>Weight and medication logs, and backup</li>
+          <li>DEXA results, read from your report</li>
         </ul>
       </div>
       <div class="plan plan--pro">
@@ -542,7 +552,7 @@
           <li>Unlimited scans</li>
           <li>Before and after in 3D, side by side or as a change map</li>
           <li>Every measurement as a trend, and goal dates</li>
-          <li>Progress photos side by side and the medication log</li>
+          <li>Progress photos side by side, and how each dose went</li>
           <li>PDF and CSV export</li>
         </ul>
       </div>
@@ -559,7 +569,8 @@
       <details><summary>Is the SnapMeasureAI body scanner app free?</summary><p>Yes. The app is free to download and includes one full scan every month, with your 3D body, all 18 measurements, the change since your last scan, your waist trend, goals, reminders and backup. SnapMeasureAI Pro adds unlimited scans, before and after in 3D, every measurement as a trend, goal dates and PDF and CSV export.</p></details>
       <details><summary>Can my phone really measure my body?</summary><p>Yes. You take a front photo and a side photo with the phone&rsquo;s camera, and SnapMeasureAI builds a 3D model of your body from them and measures it: 11 girths, like waist, hips, chest, neck, upper arm and thigh, and 7 lengths, like inseam and shoulder width. No tape measure, LiDAR or special clothing is needed.</p></details>
       <details><summary>Does it work on iPhone and Android?</summary><p>Yes. SnapMeasureAI is on the <a href="https://apps.apple.com/app/snapmeasureai-3d-body-scanner/id6839244332" rel="noopener">App Store</a> for iPhone and on <a href="https://play.google.com/store/apps/details?id=com.snapmeasureai.app" rel="noopener">Google Play</a> for Android phones. It uses the regular camera, so it doesn&rsquo;t need a LiDAR or Face ID sensor.</p></details>
-      <details><summary>How do I track inches lost during weight loss or on a GLP-1?</summary><p>Scan once to set your starting point, then rescan every few weeks in the same clothes, spot and time of day. The app shows how much your waist, hips, chest and other measurements changed since your last scan and since you started, so you see progress the scale misses. You can also log your weight and, with Pro, your medication dose changes.</p></details>
+      <details><summary>How do I track inches lost during weight loss or on a GLP-1?</summary><p>Scan once to set your starting point, then rescan every few weeks in the same clothes, spot and time of day. The app shows how much your waist, hips, chest and other measurements changed since your last scan and since you started, so you see progress the scale misses. You can also log your weight and your medication dose changes.</p></details>
+      <details><summary>Can the app read my DEXA scan results?</summary><p>Yes. Open the PDF, pick a screenshot or scan the paper report, and the app reads the numbers on your phone for you to check. You see your body fat by part in 3D and how much fat and lean changed since your last DEXA. It&rsquo;s free, and the report is never uploaded.</p></details>
       <details><summary>What happens to my photos?</summary><p>Your photos are sent encrypted and processed in memory to make your scan, never saved on our servers. Your 3D body and measurements are saved on your phone. There is no account to create.</p></details>
       <details><summary>Are the measurements medical measurements?</summary><p>No. They are estimates from two photos, made for tracking how your body changes over time. SnapMeasureAI is not a medical device. Fitted clothes, the same spot and the same time of day give the most consistent results.</p></details>
     </div>
@@ -592,6 +603,7 @@
         <li><a href="https://snapmeasureai.com/">3D body scan</a></li>
         <li><a href="https://snapmeasureai.com/3d-body-scanner-app/">Body scanner app</a></li>
         <li><a href="https://snapmeasureai.com/glp-1-tracker-app/">GLP-1 tracker app</a></li>
+        <li><a href="https://snapmeasureai.com/dexa-scan-results/">Read DEXA results</a></li>
         <li><a href="https://snapmeasureai.com/patient-engagement-platform/">Patient engagement</a></li>
         <li><a href="https://snapmeasureai.com/uniform-sizing/">Uniform sizing</a></li>
         <li><a href="https://snapmeasureai.com/apparel-sizing/">Apparel sizing</a></li>

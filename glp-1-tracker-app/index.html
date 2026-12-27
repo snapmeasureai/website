@@ -293,6 +293,7 @@
     .steps p, .feat p { font-size: 15.5px; color: var(--text-2); line-height: 1.6; }
 
     .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+    .feats .feat:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
     .feat { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 24px; }
     .feat .ic { width: 40px; height: 40px; border-radius: 11px; background: var(--teal-dim); color: var(--teal); display: grid; place-items: center; margin-bottom: 16px; }
     .feat .ic svg { width: 21px; height: 21px; }
@@ -447,6 +448,7 @@
           <span class="dropdown-label">For individuals</span>
           <a href="https://snapmeasureai.com/3d-body-scanner-app/">3D body scanner app</a>
           <a href="https://snapmeasureai.com/glp-1-tracker-app/" style="color:var(--teal);" aria-current="page">GLP-1 tracker app ←</a>
+          <a href="https://snapmeasureai.com/dexa-scan-results/">Read DEXA results</a>
         </div>
       </li>
       <li><a href="https://snapmeasureai.com/developers/">Developers</a></li>
@@ -476,6 +478,7 @@
   <a href="https://snapmeasureai.com/synthetic-data-with-labels/" style="padding-left:12px;" onclick="toggleMenu()">Synthetic data</a>
   <a href="https://snapmeasureai.com/3d-body-scanner-app/" style="padding-left:12px;" onclick="toggleMenu()">Body scanner app (iPhone &amp; Android)</a>
   <a href="https://snapmeasureai.com/glp-1-tracker-app/" style="padding-left:12px;color:var(--teal);" onclick="toggleMenu()">Inchly GLP-1 tracker app (this page)</a>
+  <a href="https://snapmeasureai.com/dexa-scan-results/" style="padding-left:12px;" onclick="toggleMenu()">Read DEXA results</a>
   <a href="https://demo.snapmeasureai.com/" class="btn btn--primary" style="text-align:center;margin-top:8px;color:#050E0C !important;">Live demo →</a>
 </div>
 
@@ -533,6 +536,7 @@
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div><h3>Side effects and daily habits</h3><p>Nausea, fatigue, food noise and more in a tap, plus protein and water goals.</p></article>
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg></div><h3>3D change map <span class="pro">PLUS</span></h3><p>Compare any two scans and see where you changed, shown in color on your 3D body.</p></article>
       <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private by design</h3><p>No account. Your log stays on your phone, and scan photos are processed in memory and never saved on our servers.</p></article>
+      <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>DEXA results</h3><p>Add your DEXA report to see your fat by body part, and how much of the weight you lost was fat. More on <a class="inl" href="https://getinchly.com/dexa-scan-glp-1/">DEXA scans on a GLP-1</a>.</p></article>
     </div>
 
     <div class="shots" role="list" aria-label="Screenshots of the Inchly app">
@@ -618,6 +622,7 @@
         <li><a href="https://snapmeasureai.com/">3D body scan</a></li>
         <li><a href="https://snapmeasureai.com/3d-body-scanner-app/">Body scanner app</a></li>
         <li><a href="https://snapmeasureai.com/glp-1-tracker-app/">GLP-1 tracker app</a></li>
+        <li><a href="https://snapmeasureai.com/dexa-scan-results/">Read DEXA results</a></li>
         <li><a href="https://snapmeasureai.com/patient-engagement-platform/">Patient engagement</a></li>
         <li><a href="https://snapmeasureai.com/uniform-sizing/">Uniform sizing</a></li>
         <li><a href="https://snapmeasureai.com/apparel-sizing/">Apparel sizing</a></li>
