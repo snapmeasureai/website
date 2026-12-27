@@ -29,8 +29,16 @@
   <!-- Synthetic Data With Labels -->
   <url>
     <loc>https://snapmeasureai.com/synthetic-data-with-labels/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- In-cabin synthetic data (automotive DMS / OMS) -->
+  <url>
+    <loc>https://snapmeasureai.com/in-cabin/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
